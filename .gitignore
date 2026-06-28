@@ -1,0 +1,28 @@
+# Rust
+target/
+**/target/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local database/data folders
+docker/postgres_data/
+docker/data/
+
+# Local Postman exports with real secrets
+*.local.postman_environment.json
