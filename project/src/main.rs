@@ -1,8 +1,20 @@
-#[path ="../config/mod.rs"]
+#[path = "../config/mod.rs"]
 mod config;
+
 #[path = "../api/mod.rs"]
 mod api;
 
+#[path = "../application/mod.rs"]
+mod application;
+
+#[path = "../domain/mod.rs"]
+mod domain;
+
+#[path = "../infrastructure/mod.rs"]
+mod infrastructure;
+
+#[path = "../shared/mod.rs"]
+mod shared;
 
 
 use api::state::AppState;

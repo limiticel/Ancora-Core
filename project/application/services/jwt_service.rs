@@ -1,6 +1,6 @@
 use uuid::Uuid;
 
-use crate::shared::errors::app_error::AppError;
+use crate::shared::errors::app_errors::AppError;
 
 
 pub trait JwtService

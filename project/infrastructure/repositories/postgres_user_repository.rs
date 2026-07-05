@@ -1,6 +1,6 @@
 use crate::domain::users::entities::user::User;
 use crate::domain::users::repositories::user_repository::UserRepository;
-use crate::shared::errors::app_error::AppError;
+use crate::shared::errors::app_errors::AppError;
 
 use async_trait::async_trait;
 use sqlx::PgPool;
@@ -11,7 +11,7 @@ pub struct PostgresUserRepository{
 
 impl PostgresUserRepository
 {
-    pub fn new(pool: PgPool) -> self
+    pub fn new(pool: PgPool) -> Self
     {
         Self { pool }
     }
@@ -23,10 +23,9 @@ impl PostgresUserRepository
 #[async_trait]
 impl UserRepository for PostgresUserRepository
 {
-    async fn find_by_email(&self, email: &str) -> Result<Option<User, AppError>
+    async fn find_by_email(&self, email: &str) -> Result<Option<User>, AppError>
     {
-       let user = sqlx::query_as!(
-        User,
+       let user = sqlx::query_as::<_, User>(
         r#"
         SELECT id, email, passowrd_hash, is_active 
         FROM users

@@ -1,4 +1,4 @@
-use crate::shared::errors::app_error::AppError;
+use crate::shared::errors::app_errors::AppError;
 
 
 pub trait PasswordHasher
@@ -15,7 +15,7 @@ pub struct ArgonPasswordHasher;
 
 impl PasswordHasher for ArgonPasswordHasher
 {
-    fn verify(&self, password: &str, passowrd_hash: &str) -> bool{
+    fn verify(&self, password: &str, passowrd_hash: &str)-> Result<bool, AppError>{
         true
     }
 }

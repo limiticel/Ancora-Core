@@ -5,7 +5,7 @@ use crate::shared::errors::app_errors::AppError;
 pub struct ArgonPasswordHasher;
 
 
-impl PasswordHaser for ArgonPasswordHasher
+impl PasswordHasher for ArgonPasswordHasher
 {
     fn verify(&self, password: &str, password_hash: &str) -> Result<bool, AppError>
     {

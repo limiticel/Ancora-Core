@@ -1,7 +1,7 @@
-use serde::{Serialize, Deserialize}
+use serde::{Serialize, Deserialize};
 use crate::application::{services::{
             jwt_service::JwtService,
-            password_hasher::PasswordHasher}}
+            password_hasher::PasswordHasher}};
 use crate::domain::users::repositories::user_repository::UserRepository;
 use crate::shared::errors::app_errors::AppError;
 
@@ -29,7 +29,7 @@ where
     J: JwtService,
 {
     user_repository: R,
-    passowrd_hasher: H,
+    password_hasher: H,
     jwt_service: J,
 }
 
@@ -39,10 +39,10 @@ where
     H: PasswordHasher,
     J: JwtService,
 {
-    pub fn new(user_respository: R, password_hasher: H, jwt_service: J) -> Self{
+    pub fn new(user_repository: R, password_hasher: H, jwt_service: J) -> Self{
         Self{
             user_repository,
-            passowrd_hasher,
+            password_hasher,
             jwt_service,
         }
     }
@@ -54,9 +54,11 @@ where
                        .await?
                        .ok_or(AppError::InvalidCredentials)?;
         
-        let password_is_valid
+        let password_is_valid = self.password_hasher.verify(&input.password, &user.password_hash)?;
+
+        if !password_is_valid
         {
-            return Err(AppError::InvalidCredentials);
+            return Err (AppError::InvalidCredentials);
         }
 
         let access_token = self.jwt_service.generate_access_token(user.id)?;

@@ -1,6 +1,7 @@
-use serde::{FromRow}
+use sqlx::FromRow;
+use uuid::Uuid;
 
-#[derive[FromRow]]
+#[derive(FromRow)]
 pub struct User
 {
     pub id: Uuid,
