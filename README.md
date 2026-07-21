@@ -126,9 +126,24 @@ docker compose down -v
 docker compose up -d
 ```
 
+### PostgreSQL na nuvem, sem Docker
+
+Para desenvolver sem instalar um banco local, crie um projeto gratuito no Neon
+e copie a connection string exibida em **Connect**. No arquivo `project/.env`, use:
+
+```env
+DATABASE_URL=postgresql://usuario:senha@host.neon.tech/neondb?sslmode=require
+JWT_SECRET=troque-por-um-segredo-longo-e-aleatorio
+JWT_EXPIRATION_MINUTES=15
+```
+
+No SQL Editor do Neon, execute o conteúdo de
+`docker/init/001_initial_schema.sql` uma vez para criar as tabelas. A URL do
+banco contém senha e não deve ser enviada ao Git ou compartilhada.
+
 ## Variaveis de ambiente
 
-Crie um arquivo `.env` dentro de `project/`:
+Crie um arquivo `.env` dentro de `project/`. Para banco local, use:
 
 ```env
 DB_DRIVER=postgres
@@ -137,6 +152,8 @@ DB_PORT=5432
 DB_NAME=ancora_financeira
 DB_USER=ancora
 DB_PASSWORD=ancora_local_password
+JWT_SECRET=troque-por-um-segredo-longo-e-aleatorio
+JWT_EXPIRATION_MINUTES=15
 ```
 
 O projeto monta a string de conexao a partir desses campos.
@@ -161,10 +178,11 @@ Servidor local:
 http://127.0.0.1:3000
 ```
 
-Rota disponivel atualmente:
+Rotas disponiveis:
 
 ```http
 GET /auth/health
+POST /auth/login
 ```
 
 Resposta esperada:
@@ -173,13 +191,17 @@ Resposta esperada:
 auth ok
 ```
 
+No login, envie JSON com `email` e `password`. A senha salva em
+`users.password_hash` deve estar no formato PHC do Argon2. Credenciais incorretas
+e usuarios inativos retornam `401` sem revelar qual campo falhou.
+
 ## Postman
 
-Na raiz do repositorio existem:
+Na pasta `postman/` existem:
 
 ```text
-ancora-financeira.postman_collection.json
-ancora-financeira.postman_environment.json
+postman/ancora-financeira.postman_collection.json
+postman/ancora-financeira.postman_environment.json
 ```
 
 Importe os dois no Postman.

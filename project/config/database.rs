@@ -1,16 +1,13 @@
 #[derive(Clone)]
 
-pub enum DatabaseDriver
-{
+pub enum DatabaseDriver {
     Postgres,
     Mysql,
     Sqlite,
 }
 
-
 #[derive(Clone)]
-pub struct DatabaseConfig
-{
+pub struct DatabaseConfig {
     pub driver: DatabaseDriver,
     pub host: String,
     pub port: u16,
@@ -19,49 +16,34 @@ pub struct DatabaseConfig
     pub password: String,
 }
 
-
-impl DatabaseConfig
-{
-    pub fn url(&self) -> String{
-        match self.driver{
+impl DatabaseConfig {
+    pub fn url(&self) -> String {
+        match self.driver {
             DatabaseDriver::Postgres => format!(
                 "postgres://{}:{}@{}:{}/{}",
-                self.username,
-                self.password,
-                self.host,
-                self.port,
-                self.database
+                self.username, self.password, self.host, self.port, self.database
             ),
             DatabaseDriver::Mysql => format!(
                 "mysql://{}:{}@{}:{}/{}",
-                self.username,
-                self.password,
-                self.host,
-                self.port,
-                self.database
+                self.username, self.password, self.host, self.port, self.database
             ),
             DatabaseDriver::Sqlite => format!("sqlite://{}", self.database),
         }
     }
 }
 
-impl DatabaseConfig
-{
-    pub fn from_env() -> Self{
+impl DatabaseConfig {
+    pub fn from_env() -> Self {
         dotenvy::dotenv().ok();
 
+        let driver = std::env::var("DB_DRIVER").unwrap_or_else(|_| "postgres".to_string());
 
-        let driver = std::env::var("DB_DRIVER")
-            .unwrap_or_else(|_| "postgres".to_string());
-        
-        let driver = match driver.as_str()
-        {
+        let driver = match driver.as_str() {
             "postgres" => DatabaseDriver::Postgres,
             "mysql" => DatabaseDriver::Mysql,
-            "sqlite"=> DatabaseDriver::Sqlite,
-            _ =>panic!("DB_DRIVER invalido"),
+            "sqlite" => DatabaseDriver::Sqlite,
+            _ => panic!("DB_DRIVER invalido"),
         };
-
 
         Self {
             driver,
@@ -73,7 +55,7 @@ impl DatabaseConfig
 
             database: std::env::var("DB_NAME").expect("DB_NAME nao definido"),
             username: std::env::var("DB_USER").expect("DB_USER nao definido"),
-            password: std::env::var("DB_PASSWORD").expect("DB_PASSWORD nao definido")
+            password: std::env::var("DB_PASSWORD").expect("DB_PASSWORD nao definido"),
         }
     }
 }

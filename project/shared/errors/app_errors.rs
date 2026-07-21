@@ -1,13 +1,8 @@
-
-
 #[derive(Debug)]
-pub enum AppError
-{
+pub enum AppError {
     InvalidCredentials,
     Repository(String),
-    passwordVerification,
-    TokenGeneration,
-    Internal(String),
+    PasswordVerification,
+    TokenGeneration(String),
+    Validation(String),
 }
-
-

@@ -97,7 +97,7 @@
                 "login"
               ]
             },
-            "description": "Faz login e salva automaticamente `access_token` no environment quando a API retornar `{ \"access_token\": \"...\" }`."
+            "description": "Faz login e salva automaticamente o `access_token` no environment. A resposta tambem inclui `token_type`, `user_id` e `email`."
           },
           "response": [],
           "event": [
@@ -119,6 +119,12 @@
                   "pm.test('access_token presente', function () {",
                   "  pm.expect(json).to.have.property('access_token');",
                   "  pm.expect(json.access_token).to.be.a('string').and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('dados publicos do login presentes', function () {",
+                  "  pm.expect(json.token_type).to.eql('Bearer');",
+                  "  pm.expect(json.user_id).to.be.a('string').and.not.empty;",
+                  "  pm.expect(json.email).to.eql(pm.environment.get('login_email'));",
                   "});",
                   "",
                   "if (json.access_token) {",

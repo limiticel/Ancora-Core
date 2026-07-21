@@ -27,16 +27,16 @@
   - [x] `PostgresUserRepository`
   - [x] `ArgonPasswordHasher` provisorio
   - [x] `JwtTokenService` provisorio
-  - [ ] Trocar senha provisoria por Argon2 real
-  - [ ] Trocar token provisorio por JWT real
+  - [x] Trocar senha provisoria por Argon2 real
+  - [x] Trocar token provisorio por JWT real
 - [x] Adicionar Axum como framework HTTP.
 - [x] Organizar inicializacao da aplicacao na `main`.
 - [x] Criar estado compartilhado da aplicacao.
 - [x] Criar rota provisoria de health para autenticacao.
 - [x] Cadastrar rotas pelo `api/routes/mod.rs`.
 - [x] Criar collection e environment do Postman.
-- [ ] Criar o controller de autenticacao.
-- [ ] Criar a rota real de login `POST /auth/login`.
-- [ ] Tratar erros e respostas HTTP.
-- [ ] Escrever e executar testes do fluxo.
+- [x] Criar o controller de autenticacao.
+- [x] Criar a rota real de login `POST /auth/login`.
+- [x] Tratar erros e respostas HTTP.
+- [x] Escrever e executar testes do fluxo.
 - [ ] Validar manualmente o endpoint de login.

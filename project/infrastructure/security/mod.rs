@@ -1,2 +1,2 @@
-pub mod password_hasher;
 pub mod jwt_service;
+pub mod password_hasher;
